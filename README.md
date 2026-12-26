@@ -1,73 +1,60 @@
-
 # SQL Practices
 
-This repository contains my SQL practice activities and solutions while following the Udemy course:
+A structured record of my T-SQL learning on Microsoft SQL Server, from basic `SELECT` queries to advanced topics. It brings together my notes, sample queries and practice solutions in one place.
 
-**From SELECT Queries to Advanced SQL**
+## Purpose
 
-I use Microsoft SQL Server and SQL Server Management Studio (SSMS) to practice SQL concepts, solve exercises, and improve my database querying skills.
+- **Learn by writing:** I run every concept myself instead of only watching it.
+- **Keep a reference:** the comments explain why a query behaves the way it does, including the ones that fail.
+- **Track progress:** the repository grows section by section as I move through the course.
 
-## Learning Goals
+It may also be useful to anyone starting out with SQL Server who wants short, commented examples.
 
-- Understand SQL fundamentals.
-- Write and execute SQL queries.
-- Work with relational databases.
-- Practice data filtering and aggregation.
-- Understand table relationships using JOINs.
-- Improve problem-solving skills with SQL.
-- Learn advanced SQL concepts.
+## Course
 
-## Repository Structure
+The content follows this Udemy course:
+
+**[70-461, 761: Querying Microsoft SQL Server with T-SQL](https://www.udemy.com/course/70-461-session-2-querying-microsoft-sql-server-2012/)**
+
+> From SELECT queries to advanced. SQL Course for Server 2012, 2014, 2016, 2017, 2019, and 2022. Helps with DP-600
+
+## How the Repository Is Organized
 
 ```text
-SQL-Practices/
-│
-├── Section-01/
-│   ├── Practice-01.sql
-│   └── Practice-02.sql
-│
-├── Section-02/
-│   ├── Practice-01.sql
-│   └── Practice-02.sql
-│
-├── Section-03/
-│   └── Practice-01.sql
-│   .
-│   .
-│   .
-│
+SQL-practices/
+├── Section-XX/          # One folder per course section
+│   ├── Examples/        # Notes and sample queries, one file per topic
+│   └── Practices/       # Solutions to the practice activities
 └── README.md
 ```
 
-Folders are organized according to the course sections and practice activities.
+- **Examples** are named after their topic, such as `strings.sql`. Start here to learn a concept.
+- **Practices** are numbered in course order, such as `Practice-01.sql`. Each file starts with its topic.
 
-## Tools & Technologies
+## Learning Path
 
-- Microsoft SQL Server
-- SQL Server Management Studio (SSMS)
-- GitHub
-- GitHub Codespaces
+| Stage | Topics |
+|---|---|
+| Fundamentals | Variables, data types, functions, creating tables |
+| Querying | Filtering, grouping, sorting, JOINs |
+| Database objects | Views, triggers, constraints, stored procedures |
+| Advanced | Subqueries, CTEs, window functions, transactions, indexes |
 
-## What I'm Practicing
+I am currently working on the **Fundamentals** stage.
 
-- SELECT Statements
-- WHERE and ORDER BY
-- DISTINCT
-- Aggregate Functions
-- GROUP BY and HAVING
-- JOINs
-- Subqueries
-- Common Table Expressions (CTEs)
-- Window Functions
-- Views
-- Stored Procedures
-- Advanced SQL Concepts
+## Getting Started
 
-## About This Repository
+1. Install Microsoft SQL Server and SQL Server Management Studio (SSMS).
+2. Clone the repository:
 
-This is my personal SQL learning journey. Each practice activity represents a hands-on exercise that helps me understand SQL concepts and apply them in real-world scenarios.
+   ```bash
+   git clone https://github.com/sevvalkayali/SQL-practices.git
+   ```
 
-I will continue updating this repository as I progress through the course and learn new SQL techniques.
+3. Some scripts begin with `USE SEVVAL`. Create a database with that name, or replace it with your own.
+4. Open a file in SSMS and run it block by block.
+
+> Some statements fail on purpose to show common errors, such as arithmetic overflow. The comments nearby explain what happens.
 
 ---
 
