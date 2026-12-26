@@ -1,3 +1,6 @@
+-------------------------CREATING TEMPORARY VIEWS-------------------------
+
+
 --creating an variable
 
 DECLARE @myvar AS INT=2;
