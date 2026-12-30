@@ -57,3 +57,79 @@ SET @chrMyCharacthers = N'ࢢᲝᵊﮝ'--you can put unicode symbols and using p
 SELECT @chrMyCharacthers as myString, len(@chrMyCharacthers) as myLenght, DATALENGTH(@chrMyCharacthers) as myDataLenght;
 
 GO
+
+-------------------------JOINING TWO STRINGS TOGETHER-------------------------
+
+DECLARE @firstname as nvarchar(20)
+DECLARE @middlename as nvarchar(20)
+DECLARE @lastname as nvarchar(20)
+
+SET @firstname = 'John'
+SET @middlename = 'Walker'
+SET @lastname = 'Smith'
+
+--to combine the full name in a column we need to use "+" 
+
+SELECT @firstname+' '+@middlename+' '+@lastname as FullName
+
+-- what if there's no middle name?
+
+SET @middlename =NULL
+
+SELECT @firstname+' '+@middlename+' '+@lastname as FullName
+--If we add anything to a null,the answer will return null.
+
+SELECT @firstname+ iif(@middlename is null,'',' '+@middlename)+@lastname as FullName
+--this iif expression means if middlename is null,return an empty string('')  
+--Otherwise, returns a space followed by @middlename.
+
+SELECT @firstname+CASE WHEN @middlename IS NULL THEN '' ELSE ' '+@middlename END+' '+@lastname AS FullName
+--another way of doing exactly the same thing with CASE WHEN operator.
+
+SELECT @firstname+' '+coalesce(@middlename,'')+' '+@lastname as FullName
+--also another way of doing it.
+--COALESCE in T-SQL returns the first non-NULL expression from a list of expressions.
+
+SELECT CONCAT(@firstname,' '+@middlename,' '+@lastname) as FullName
+--What concat does is it takes as many arguments as you like and if any single argument is null
+--it diregards it
+
+-------------------------JOINING A STRING TO A NUMBER-------------------------
+
+--select 'my number is: '+1234--Conversion failed when converting
+
+--we have to explicitly convert it
+
+--CONVERT
+SELECT 'My Number Is: '+ CONVERT(VARCHAR(20),4567)
+
+--CAST
+SELECT 'My Number Is: '+CAST(4567 AS VARCHAR(20))
+
+
+
+SELECT 'My Salary Is: $'+CONVERT(VARCHAR(20),3456.7)--works,but not well
+
+--FORMAT
+SELECT 'My Salary Is: '+ FORMAT(3456.7,'C')--it needs to know how we want to format it.
+
+--what if we want the price in pounds?
+SELECT 'My Salary Is: '+ FORMAT(3456.7,'C','en-GB')-- with a third optional parameter called culture
+
+
+/* STANDARD NUMERIC FORMAT STRINGS
+
+________________________		________________________
+|Format    | Name      |		|Format    | Name      |
+|----------|-----------|		|----------|-----------|
+|'C' or 'c'| Currency  |		|'N' or 'n'|Number     |
+|----------|-----------|		|----------|-----------|
+|'D' or 'd'| Decimal   |		|'P' or 'p'|Percent    |
+|----------|-----------|		|----------|-----------|
+|'E' or 'e'|Expoential |		|'R' or 'r'|Round-trip |
+|----------|-----------|		|----------|-----------|
+|'F' or 'f'|Fixed-point|		|'X' or 'x'|Hexadecimal|
+|----------|-----------|		|----------|-----------|
+|'G' or 'g'|General    |
+|----------|-----------|
+*/
