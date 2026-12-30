@@ -58,6 +58,28 @@ SELECT @chrMyCharacthers as myString, len(@chrMyCharacthers) as myLenght, DATALE
 
 GO
 
+  ---------------STRING FUNCTIONS---------------
+DECLARE @chrASCII as varchar(10)='hellothere'
+DECLARE @chrUNICODE as nvarchar(10)=N'hȺllo'
+
+select left(@chrASCII,2) as myASCII,right(@chrUNICODE,2) as myUNICODE
+
+select substring(@chrASCII,3,2) AS middleletters--t-sql is NOT zero based so the first letter is 1.
+
+SET @chrASCII =' hello '
+
+select ltrim(@chrASCII) as LTRIM
+select rtrim(@chrASCII) as RTRIM
+select ltrim(rtrim(@chrASCII)) as TRIM
+
+--replacing the letters 'l' with upper-case 'L'
+
+SELECT REPLACE(@chrASCII,'l','L') as REPLACE
+
+SELECT UPPER(@chrASCII) as UPPER
+SELECT LOWER(@chrASCII) as LOWER
+  
+
 -------------------------JOINING TWO STRINGS TOGETHER-------------------------
 
 DECLARE @firstname as nvarchar(20)
