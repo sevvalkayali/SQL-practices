@@ -38,7 +38,44 @@ SELECT DATETIME2FROMPARTS(2015,06,24,12,34,56,124,3) AS ThatDate
 SELECT year(@MyDate) as myYear, month(@MyDate) as myMonth,day(@MyDate) as myDay   
 
 
-SELECT CURRENT_TIMESTAMP AS RightNow,SYSDATETIME() AS RightNow,GETDATE() AS RightNow,DATEADD(YEAR,1,'2015-01-02 03:04:05') as myYear,
-DATEPART(HOUR,'2015-01-02 03:04:05') AS myHour,DATEDIFF(SECOND,'2015-01-02 03:04:05',GETDATE()) AS SecondsElapsed
+SELECT CURRENT_TIMESTAMP AS RightNow,
+       SYSDATETIME() AS RightNow,
+       GETDATE() AS RightNow,
+       DATEADD(YEAR, 1, '2015-01-02 03:04:05') AS myYear,
+       DATEPART(HOUR, '2015-01-02 03:04:05') AS myHour,
+       DATEDIFF (
+           SECOND,
+           '2015-01-02 03:04:05',
+           GETDATE()
+       ) AS SecondsElapsed;
+
+SELECT DATENAME (
+           weekday,
+           getdate()
+       ) AS day,
+       DATENAME (
+           month,
+           getdate()
+       ) AS month,
+       DATENAME (
+           year,
+           getdate()
+       ) AS year,
+       DATENAME (
+           day,
+           getdate()
+       ) AS 'day number',
+       DATENAME (
+           hour,
+           getdate()
+       ) AS hour,
+       DATENAME (
+           quarter,
+           getdate()
+       ) AS quarter;  
+
+
+
+
 
 
